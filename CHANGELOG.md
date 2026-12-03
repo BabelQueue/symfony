@@ -9,6 +9,8 @@ The envelope wire format is versioned separately by `meta.schema_version`
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 Conformance v1.6.0 vendored (tests only); no source change. `conformance-known-gaps.json` is empty.
 `BQ_CONFORMANCE_VERSION` is 1.6.0 in `ci.yml` and `release.yml`.
 
