@@ -9,8 +9,16 @@ The envelope wire format is versioned separately by `meta.schema_version`
 
 ## [Unreleased]
 
+## [1.5.0] - 2026-12-03
+
 Conformance v1.6.0 vendored (tests only); no source change. `conformance-known-gaps.json` is empty.
 `BQ_CONFORMANCE_VERSION` is 1.6.0 in `ci.yml` and `release.yml`.
+
+### Changed
+- **Requires PHP 8.3+** (was `^8.2`; PHP 8.2 reaches end of security support on 2026-12-31, ADR-0042). Composer keeps
+  PHP 8.2 users on the previous release. No API or wire change; `schema_version` stays 1.
+- Dev dependency `phpunit/phpunit` is now `^11.5|^12.5` (PHPUnit 12 requires PHP 8.3).
+- CI matrix is PHP 8.3 / 8.4 (8.2 dropped); the lowest and highest dependency jobs use 8.3 as the floor.
 
 ### Tests
 - Regression test for invalid UTF-8 (the invalid-UTF-8-is-poison rule of broker-bindings §1.1, applied in spirit — §1.1 binds

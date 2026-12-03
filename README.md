@@ -17,7 +17,7 @@ full standard is documented at **[babelqueue.com](https://babelqueue.com)**.
 
 ## Requirements
 
-- PHP `^8.2`
+- PHP `^8.3`
 - Symfony `^6.4 | ^7.0` (Messenger)
 - A broker Messenger supports (AMQP/RabbitMQ, Redis, …)
 
