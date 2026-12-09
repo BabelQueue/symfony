@@ -1,3 +1,14 @@
 {
-  "gaps": []
+  "gaps": [
+    {
+      "section": "identity_verdict",
+      "case": "identity with wrong typed attempts",
+      "reason": "ADR-0036 decision 4 / ADR-0037 \"Remaining known gaps\" (Symfony not verified against decision 4): the runner mirrors only the identity step of BabelQueueSerializer::decode() (EnvelopeCodec::decode + urn), so this body, which has no meta.schema_version, is judged ok while the real decode() rejects it at the schema-version gate. A body with a valid job and a valid meta but a wrongly typed attempts does reach the handler: a numeric string such as \"3\" becomes RedeliveryStamp(3) and a non-numeric one becomes 0. The strict typed-member pass (KafkaBodyClassifier::classify or EnvelopeCodec::accepts) is not applied by the serializer; closing the gap is a serializer behaviour change and a user decision."
+    },
+    {
+      "section": "identity_verdict",
+      "case": "identity with wrong typed data",
+      "reason": "ADR-0036 decision 4 / ADR-0037 \"Remaining known gaps\" (Symfony not verified against decision 4): the runner mirrors only the identity step of BabelQueueSerializer::decode() (EnvelopeCodec::decode + urn), so this body, which has no meta.schema_version, is judged ok while the real decode() rejects it at the schema-version gate. A body with a valid job and a valid meta but a list data is cast to an array and handed to the message class; a string data becomes [\"s\"] and a non-string trace_id yields no stamp. The strict typed-member pass (KafkaBodyClassifier::classify or EnvelopeCodec::accepts) is not applied by the serializer; closing the gap is a serializer behaviour change and a user decision."
+    }
+  ]
 }

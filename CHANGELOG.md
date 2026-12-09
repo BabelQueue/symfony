@@ -9,6 +9,15 @@ The envelope wire format is versioned separately by `meta.schema_version`
 
 ## [Unreleased]
 
+Conformance v1.13.0 vendored (tests only); no source change, so no release is needed. The runner now covers the
+`payload_schema_keywords` section (66 cases, pass) and the `identity_verdict` section (127 cases: 125 pass, 2 listed in
+`conformance-known-gaps.json`). The two gaps ("identity with wrong typed attempts" / "wrong typed data", ADR-0036
+decision 4, ADR-0037 "Remaining known gaps") exist because the runner mirrors only the identity step of
+`BabelQueueSerializer::decode()`; the serializer applies no strict typed-member pass, so a body with a valid `meta` and a
+wrongly typed `attempts`, `data` or `trace_id` still reaches the handler (a numeric-string `attempts` becomes the retry
+count). Closing them is a serializer behaviour change and is left to a user decision. `BQ_CONFORMANCE_VERSION` is 1.13.0
+in `ci.yml` and `release.yml`; the `fetch.sh` checksum is unchanged.
+
 ## [1.5.0] - 2026-12-03
 
 Conformance v1.6.0 vendored (tests only); no source change. `conformance-known-gaps.json` is empty.
