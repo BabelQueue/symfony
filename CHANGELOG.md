@@ -9,6 +9,8 @@ The envelope wire format is versioned separately by `meta.schema_version`
 
 ## [Unreleased]
 
+## [1.5.1] - 2026-12-09
+
 Conformance v1.13.0 vendored (tests only); no source change. The runner now covers the
 `payload_schema_keywords` section (66 cases, pass) and the `identity_verdict` section (127 cases: 125 pass, 2 listed in
 `conformance-known-gaps.json`). The two gaps ("identity with wrong typed attempts" / "wrong typed data", ADR-0036
