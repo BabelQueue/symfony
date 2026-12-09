@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace BabelQueue\Symfony\Tests\Messenger;
 
 use BabelQueue\Codec\EnvelopeCodec;
+use BabelQueue\Exceptions\BabelQueueException;
 use BabelQueue\Symfony\Contracts\PolyglotMessage;
 use BabelQueue\Symfony\Messenger\BabelQueueSerializer;
 use BabelQueue\Symfony\Messenger\MessageRegistry;
@@ -222,6 +223,28 @@ final class SerializerConformanceTest extends TestCase
                 self::assertSame($source->meta->id, $out->meta->id, 'meta.id is the stable per-message identity');
             }
         }, null, true);
+    }
+
+    /**
+     * `identity_verdict` (ADR-0036 decision 4), run through the identity decision the serializer's `decode()`
+     * makes first: `EnvelopeCodec::decode()` and then `EnvelopeCodec::urn()` (a body that does not decode, or whose
+     * `job` / `urn` alias is not a non-blank string, makes `decode()` throw MessageDecodingFailedException, so
+     * Messenger routes it to the failure transport instead of a handler). The later `decode()` checks (supported
+     * `meta.schema_version`, a class mapped for the URN) are not identity rules and are outside this section.
+     * Mirroring only that step is why the two wrong-typed cases (bodies without `meta.schema_version`) are judged `ok` here
+     * although the real `decode()` rejects them at the schema-version gate; see `conformance-known-gaps.json`.
+     */
+    public function test_identity_verdict_cases(): void
+    {
+        ConformanceResults::each('identity_verdict', function (array $case): void {
+            try {
+                $verdict = EnvelopeCodec::urn(EnvelopeCodec::decode((string) $case['body'])) !== '' ? 'ok' : 'poison';
+            } catch (BabelQueueException) {
+                $verdict = 'poison';
+            }
+
+            self::assertSame($case['expect'], $verdict, (string) $case['name']);
+        });
     }
 
     /** Normalise a decoded (assoc) value to the stdClass form used for strict comparison. */
