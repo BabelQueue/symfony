@@ -1,13 +1,23 @@
 {
     "name": "babelqueue/symfony",
-    "description": "Symfony adapter for BabelQueue: a Messenger serializer that speaks the canonical polyglot envelope, so Symfony services interoperate with Laravel, Go, Python, .NET and Node over one wire format. Built on babelqueue/php-sdk.",
+    "description": "BabelQueue: cross-language queue jobs over one strict, versioned JSON envelope, no PHP serialize() — Symfony adapter: a Messenger serializer.",
     "keywords": [
+        "babelqueue",
+        "queue",
+        "message-queue",
+        "polyglot",
+        "cross-language",
+        "interoperability",
+        "message-envelope",
+        "json",
+        "messaging",
+        "microservices",
+        "php",
         "symfony",
         "messenger",
-        "queue",
-        "polyglot",
-        "microservices",
-        "json"
+        "redis",
+        "rabbitmq",
+        "amazon-sqs"
     ],
     "type": "symfony-bundle",
     "license": "MIT",

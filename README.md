@@ -4,6 +4,8 @@
 [![Packagist](https://img.shields.io/packagist/v/babelqueue/symfony.svg)](https://packagist.org/packages/babelqueue/symfony)
 [![License: MIT](https://img.shields.io/badge/license-MIT-green.svg)](LICENSE)
 
+BabelQueue is an open-source, broker-agnostic message standard and SDK family that lets PHP (Laravel, Symfony), Python, Go, Node.js, Java and .NET services, plus Rust in a 0.x preview, exchange queue jobs over one strict, versioned JSON envelope on brokers you already run, such as Redis, RabbitMQ or Kafka, with no PHP `serialize()` on the wire. Documentation: [babelqueue.com](https://babelqueue.com).
+
 > **Polyglot Queues, Simplified.** A Symfony Messenger serializer that speaks the
 > canonical BabelQueue envelope — so your Symfony services exchange messages with
 > Laravel, Go, Python, .NET and Node over one strict JSON format, on the broker
